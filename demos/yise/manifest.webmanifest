@@ -1,0 +1,26 @@
+{
+  "name": "译色",
+  "short_name": "译色",
+  "description": "把只靠颜色说话的图，翻译成色觉障碍者也读得懂的图。图片全部在本机处理，不上传原图。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F2EDE1",
+  "theme_color": "#F2EDE1",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
