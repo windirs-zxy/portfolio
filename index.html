@@ -243,12 +243,14 @@
   .detail-media{flex-direction:column}
   .d-stage{flex:1;display:flex;align-items:center;justify-content:center;background:#141312;min-height:300px;width:100%}
   .d-stage img{max-width:100%;max-height:420px;object-fit:contain;width:auto}
+  .d-stage video{display:block;max-width:100%;max-height:420px;width:auto;background:#000}
   .d-cap{padding:11px 15px;background:#141312;color:#c9c3b8;font-size:12px;line-height:1.65;min-height:46px;border-top:1px solid #2a2825;width:100%}
   .d-cap b{display:block;color:#fff;font-size:13px;font-weight:600;margin-bottom:3px;letter-spacing:.02em}
   .d-thumbs{display:flex;gap:6px;padding:10px;overflow-x:auto;background:#1b1a18;width:100%}
-  .d-thumb{width:78px;height:52px;flex:0 0 auto;border-radius:6px;overflow:hidden;border:2px solid transparent;padding:0;background:none;cursor:pointer;opacity:.6;transition:opacity .2s,border-color .2s}
+  .d-thumb{position:relative;width:78px;height:52px;flex:0 0 auto;border-radius:6px;overflow:hidden;border:2px solid transparent;padding:0;background:none;cursor:pointer;opacity:.6;transition:opacity .2s,border-color .2s}
   .d-thumb.on,.d-thumb:hover{opacity:1;border-color:#b1462c}
   .d-thumb img{width:100%;height:100%;object-fit:cover}
+  .d-thumb .vplay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;background:rgba(0,0,0,.28);text-shadow:0 1px 4px rgba(0,0,0,.8);pointer-events:none}
   .d-link.demo{background:#b1462c;margin-left:8px}
   .d-link.demo:hover{background:#8f3623}
   .detail-empty{color:#8b857c;text-align:center;font-size:14px;line-height:1.9;padding:40px}
@@ -301,6 +303,7 @@
     .detail-grid{grid-template-columns:1fr}
     .detail-media{min-height:220px}
     .detail-media img{max-height:260px}
+    .d-stage video{max-height:320px}
   }
   @media (max-width:700px){
     .topbar{flex-direction:column;align-items:stretch;gap:12px}
@@ -471,13 +474,6 @@ var WORKS = [
       tags: ["板绘", "半写实", "速涂"], cover: ""
     },
     {
-      cat: "graphic", sample: true, title: "校园融媒体视觉系统",
-      year: "2025.09", role: "视觉规范 / 版式设计",
-      summary: "为一支校园内容团队建立视觉规范：主色与辅助色、标题字号阶梯、图文排版栅格与开头结尾模板。",
-      workflow: ["梳理现有内容的视觉问题", "确定主色与两档辅助色", "建立字号阶梯与 12 栏栅格", "输出可直接套用的版式模板"],
-      tags: ["版式", "视觉系统", "Figma", "Photoshop"], cover: ""
-    },
-    {
       cat: "documentary", sample: true, title: "街角早餐铺",
       year: "2025.06", role: "拍摄 / 剪辑 / 调色",
       summary: "跟拍一间开了二十年的早餐铺一个清晨，记录手艺与人情在城市化进程里的位置。",
@@ -499,18 +495,68 @@ var WORKS = [
       tags: ["海报", "主视觉", "印刷"], cover: ""
     },
     {
-      cat: "ip", sample: true, title: "吉祥物「小渝」形象设定",
-      year: "2025.03", role: "角色设定 / 三视图 / 表情包",
-      summary: "为校园活动设计的水滴形吉祥物，输出三视图、八种表情与一套聊天表情包，附带配色与使用规范。",
-      workflow: ["关键词联想与草图剪影筛选", "确定造型比例与三视图", "扩展八种表情与动作", "输出表情包与使用规范文档"],
-      tags: ["IP 形象", "角色设计", "表情包"], cover: ""
+      cat: "ip", title: "岚星 ·《星图维修科》角色设定",
+      year: "2026.12", role: "角色设定 / 世界观 / 三视图 / AIGC 视频",
+      summary: "《星图维修科》的 IP 角色设定：万识之塔维修科最年轻的技工岚星——白外套、百褶裙、耳机与星图吊坠，手比嘴快、嘴硬心软；搭档柒是黑长直、黑皮衣、带紫色荧光走线的仿生人。这里收录了 25 秒角色设定视频、岚星与柒的三视图定稿，以及人设规划与世界观文档。",
+      workflow: [
+        "人设十项：从 IP 命名、MBTI（ISFJ）、定位、寓意、特质、口头禅写到情感角色、品牌角色、人设简介、故事小传与本命星图",
+        "世界观：过庭峰、万识之塔与塔底主城——塔是冷的，城是热的，「维修科」是唯一每天在两个世界之间来回跑的部门",
+        "双人档案：岚星（维修科技工）与柒（仿生人搭档），「你修机器，我修信号」，一句话关系是「互相兜底、谁都不肯先松手」",
+        "三视图定稿：岚星白外套 + 百褶裙 + 耳机 + 星图吊坠；柒黑长直 + 黑皮衣 + 腿部紫色光带",
+        "用 AI 视频生成角色日常，剪成 25 秒的角色设定视频：起床、穿靴、披上外套、在镜前整理衣领出门"
+      ],
+      tags: ["IP 形象", "角色设定", "三视图", "世界观", "AIGC"],
+      cover: "images/lanxing-cover.jpg",
+      gallery: [
+        { src: "media/lanxing-pv.mp4", type: "video", poster: "images/lanxing-cover.jpg",
+          title: "角色设定视频 · 25 秒",
+          note: "从起床、系靴到披上灰白外套在镜前整理衣领——岚星的一天从出门开始。" },
+        { src: "images/gallery/lanxing-1.jpg", title: "岚星 · 三视图定稿",
+          note: "白外套 + 百褶裙 + 耳机 + 星图吊坠；配色灰白、薄荷绿、暖棕" },
+        { src: "images/gallery/lanxing-2.jpg", title: "柒 · 三视图定稿",
+          note: "黑长直 + 黑皮衣 + 腿部紫色光带；岚星的搭档，仿生人" }
+      ],
+      resources: [
+        { label: "岚星人设规划 v3 · PDF", href: "docs/lanxing-renshe-v3.pdf" },
+        { label: "世界观与人物档案 · PDF", href: "docs/xingtu-wendang.pdf" }
+      ],
+      process: [
+        "灵感来自「塔是冷的、城是热的」：塔代表理性、秩序与孤独，城代表烟火、情感与人群；「维修」是隐喻——修机器，也是修人与人之间坏掉的那根线",
+        "视觉上把塔的冷（灰白、薄荷绿、金属扣件）与城的暖（棕色工具带、暖光下的发梢）折叠在同一个人身上",
+        "岚星 18 岁，万识之塔维修科最年轻的技工，白天修塔里的设备，晚上在主城夜市帮人修收音机、怀表、玩具；「修不好的东西，她也陪着等它好」",
+        "柒表面腹黑嘴毒、实则记恩心软；两人一个修机器、一个修信号，日常互损，关键时刻绝不掉链子"
+      ]
     },
     {
-      cat: "ad", sample: true, title: "个人广告 · 三十秒自我介绍片",
-      year: "2025.12", role: "策划 / 拍摄 / 剪辑 / 动效",
-      summary: "用三十秒讲清「我是谁、我能做什么」，以三个作品快切 + 一句话自述收尾，作为投递与展示的开场。",
-      workflow: ["写三十秒脚本，一句话对应一个作品", "棚拍人物镜头 + 作品录屏", "Pr 剪辑卡点，AE 做字幕与转场", "统一字幕样式与片尾板式"],
-      tags: ["广告", "自我介绍", "AE"], cover: ""
+      cat: "ad", title: "《荆防大侠》三集 AIGC 短剧",
+      year: "2026.10–11", role: "编剧 / 分镜设计 / 提示词 / 剪辑合成",
+      summary: "为鲁南制药启达力 2026 秋季征集大赛创作的三集 AIGC 品牌短剧，总时长约 2 分 05 秒：第一集从雨夜城市切进风雪古道，第二集落在淋雨、吹空调这些现代日常，第三集回到古方与产品落版。三集终稿都可以在详情里直接播放。",
+      workflow: [
+        "拆命题：把「感冒早用启达力」的「早」拆成三集——风雪古道（古）、现代日常（今）、古方与产品（合）",
+        "写三集分镜脚本与镜头提示词：画面统一水墨国风，提示词特别注明「无文字」，字幕与品牌信息都留给后期",
+        "分镜里标明哪些镜头用 AI 视频、哪些用 AI 图加推拉/粒子/叠化，控制成本与画面一致性",
+        "产品包装与 LOGO 用官方素材，不交给 AI 生成，避免商标失真",
+        "按集剪辑：旁白字幕、BGM、调色与落版合成，导出三集 1080p 终稿"
+      ],
+      tags: ["AIGC", "品牌短剧", "分镜脚本", "提示词", "剪辑合成"],
+      cover: "images/jingfang-cover.jpg",
+      gallery: [
+        { src: "media/jingfang-ep1.mp4", type: "video", poster: "images/jingfang-ep1.jpg",
+          title: "第一集 · 47 秒",
+          note: "雨夜城市里，各有各的路口；镜头一转进入风雪古道——一盏灯、一包药，「趁热喝，散了寒，明日就松快了」。" },
+        { src: "media/jingfang-ep2.mp4", type: "video", poster: "images/jingfang-ep2.jpg",
+          title: "第二集 · 42 秒",
+          note: "淋雨跑过街角、对着空调说「就吹一会儿，没事」——现代人的受凉瞬间，人在外面，身体先知道。" },
+        { src: "media/jingfang-ep3.mp4", type: "video", poster: "images/jingfang-ep3.jpg",
+          title: "第三集 · 36 秒",
+          note: "从古方荆防败毒散到十一味药材，最后收在「感冒早用启达力，这一程风雪，愿你早归，纯中药更安心」。" }
+      ],
+      process: [
+        "三集结构：第一集《风雪夜》从雨夜城市切进风雪古道；第二集把镜头对准现代人的淋雨、吹空调等日常受凉瞬间；第三集回到古方出处与产品，收在品牌落版",
+        "全片采用「AI 只生成关键镜头，其余用 AI 静图 + 后期推拉/粒子/叠化」的方式，控制成本与一致性",
+        "字幕全部后期加；产品包装、LOGO 用官方素材包，不交给 AI 生成",
+        "成片三集分别约 47 / 42 / 36 秒，共约 2 分 05 秒；作品集里放的是 720p 网页版，原始终稿为 1080p"
+      ]
     },
     {
       cat: "miniapp", title: "像素里的伦理课",
@@ -756,21 +802,35 @@ function openDetail(i){
   var gal = w.gallery || [];
   if (gal.length) {
     var gsrc = function(g){ return typeof g === "string" ? g : (g.src || ""); };
+    var gkind = function(g){ return typeof g === "string" ? "image" : (g.type || "image"); };
+    var gposter = function(g){ return typeof g === "string" ? "" : (g.poster || ""); };
+    var gstage = function(g){
+      if (gkind(g) === "video") {
+        return '<video id="dMain" controls playsinline preload="metadata"' +
+          (gposter(g) ? ' poster="' + esc(gposter(g)) + '"' : '') + '>' +
+          '<source src="' + esc(gsrc(g)) + '" type="video/mp4">你的浏览器不支持内嵌视频，可以<a href="' +
+          esc(gsrc(g)) + '" target="_blank" rel="noopener">直接打开视频</a>。</video>';
+      }
+      return '<img id="dMain" src="' + esc(gsrc(g)) + '" alt="' + esc(w.title) + '">';
+    };
     var gcap = function(g){
       if (typeof g === "string") return "";
       return '<b>' + esc(g.title || "") + '</b>' + (g.note ? esc(g.note) : "");
     };
-    var stage = '<div class="d-stage"><img id="dMain" src="' + esc(gsrc(gal[0])) + '" alt="' + esc(w.title) + '"></div>';
+    var stage = '<div class="d-stage" id="dStage">' + gstage(gal[0]) + '</div>';
     var cap = '<div class="d-cap" id="dCap">' + gcap(gal[0]) + '</div>';
     var thumbs = gal.map(function(g, i){
-      return '<button class="d-thumb' + (i === 0 ? ' on' : '') + '" data-i="' + i + '"><img src="' + esc(gsrc(g)) + '" alt="" loading="lazy"></button>';
+      var thumbSrc = gkind(g) === "video" ? (gposter(g) || gsrc(g)) : gsrc(g);
+      return '<button class="d-thumb' + (i === 0 ? ' on' : '') + '" data-i="' + i + '" aria-label="' +
+        esc((typeof g === "string" ? "" : g.title) || ("第 " + (i + 1) + " 张")) + '">' +
+        '<img src="' + esc(thumbSrc) + '" alt="" loading="lazy">' +
+        (gkind(g) === "video" ? '<span class="vplay">▶</span>' : '') + '</button>';
     }).join("");
     $("detailMedia").innerHTML = stage + cap + '<div class="d-thumbs">' + thumbs + '</div>';
     Array.prototype.forEach.call($("detailMedia").querySelectorAll(".d-thumb"), function(btn){
       btn.onclick = function(){
         var i = parseInt(btn.getAttribute("data-i"), 10);
-        var main = $("dMain");
-        if (main) main.src = gsrc(gal[i]);
+        $("dStage").innerHTML = gstage(gal[i]);
         var c = $("dCap");
         if (c) c.innerHTML = gcap(gal[i]);
         Array.prototype.forEach.call($("detailMedia").querySelectorAll(".d-thumb"), function(b){
@@ -789,6 +849,14 @@ function openDetail(i){
         return '<li>' + esc(s) + '</li>'; }).join("") + '</ol></div>'
     : '';
 
+  var actions = [];
+  if (w.demo) actions.push('<a class="d-link demo" href="' + esc(w.demo) + '" target="_blank" rel="noopener">' + esc(w.demoLabel || "在线试玩") + ' ↗</a>');
+  (w.resources || []).forEach(function(r){
+    actions.push('<a class="d-link" href="' + esc(r.href) + '" target="_blank" rel="noopener">' + esc(r.label) + ' ↗</a>');
+  });
+  if (w.link) actions.push('<a class="d-link" href="' + esc(w.link) + '" target="_blank" rel="noopener">' + esc(w.linkLabel || "查看作品") + ' ↗</a>');
+  var actionsHTML = actions.length ? '<div class="d-actions">' + actions.join("") + '</div>' : '';
+
   $("detailInfo").innerHTML =
     '<h2>' + esc(w.title) + '</h2>' +
     '<div class="d-meta">' +
@@ -805,10 +873,7 @@ function openDetail(i){
       ? '<div class="d-flow" style="margin-top:22px"><h4>创作过程</h4><ol>' + w.process.map(function(s){
           return '<li>' + esc(s) + '</li>'; }).join("") + '</ol></div>'
       : '') +
-    ((w.demo || w.link) ? '<div class="d-actions">' +
-      (w.demo ? '<a class="d-link demo" href="' + esc(w.demo) + '" target="_blank" rel="noopener">' + esc(w.demoLabel || "在线试玩") + ' ↗</a>' : '') +
-      (w.link ? '<a class="d-link" href="' + esc(w.link) + '" target="_blank" rel="noopener">查看作品 ↗</a>' : '') +
-    '</div>' : '') +
+    actionsHTML +
     '<div class="d-nav">' +
       '<button id="dPrev">← 上一个</button>' +
       '<button id="dNext">下一个 →</button>' +
@@ -830,6 +895,8 @@ function step(d){
 }
 
 function closeDetail(){
+  var playing = document.querySelector("#detailMedia video");
+  if (playing) playing.pause();
   $("detail").classList.remove("open");
   $("detail").setAttribute("aria-hidden", "true");
   document.body.classList.remove("locked");

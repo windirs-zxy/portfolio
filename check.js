@@ -40,6 +40,20 @@ WORKS.forEach((w, i) => {
   if (!Array.isArray(w.tags)) problems.push(who + " 的 tags 不是数组");
   if (w.cover && !fs.existsSync(path.join(root, w.cover)))
     problems.push(who + " 的 cover 文件不存在：" + w.cover);
+  (w.gallery || []).forEach(function(g, gi){
+    var src = typeof g === "string" ? g : (g && g.src);
+    var label = who + " 的画廊第 " + (gi + 1) + " 项";
+    if (!src) { problems.push(label + " 缺少 src"); return; }
+    if (!fs.existsSync(path.join(root, src))) problems.push(label + " 文件不存在：" + src);
+    if (g && typeof g === "object" && g.type === "video") {
+      if (!/\.mp4$/i.test(src)) problems.push(label + " 标为 video 但不是 .mp4：" + src);
+      if (g.poster && !fs.existsSync(path.join(root, g.poster))) problems.push(label + " 的 poster 文件不存在：" + g.poster);
+    }
+  });
+  (w.resources || []).forEach(function(r){
+    if (!r || !r.href || /^https?:/i.test(r.href)) return;
+    if (!fs.existsSync(path.join(root, r.href))) problems.push(who + " 的资料文件不存在：" + r.href);
+  });
   used[w.cat] = (used[w.cat] || 0) + 1;
 });
 
